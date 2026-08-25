@@ -1,0 +1,40 @@
+.launch-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-light) 100%);
+  text-align: center;
+  position: relative;
+}
+
+.launch-logo {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.launch-title {
+  margin-top: var(--space-lg);
+  font-size: var(--font-xl);
+  font-weight: 700;
+  color: var(--text-inverse);
+  line-height: 1.3;
+}
+
+.launch-subtitle {
+  margin-top: var(--space-sm);
+  font-size: var(--font-base);
+  color: var(--text-inverse);
+  opacity: 0.8;
+}
+
+.launch-version {
+  position: absolute;
+  bottom: var(--space-xl);
+  font-size: var(--font-sm);
+  color: var(--text-inverse);
+  opacity: 0.5;
+}

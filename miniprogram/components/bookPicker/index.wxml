@@ -1,0 +1,69 @@
+<view class="mask {{visible ? 'show' : ''}}" bindtap="onCancel" catchtouchmove="preventScroll">
+  <view class="picker-panel {{visible ? 'slide-up' : ''}}" catchtap="stopPropagation">
+    <view class="picker-header">
+      <view class="picker-title">选择教材</view>
+    </view>
+
+    <view class="picker-body">
+      <view class="picker-row">
+        <view class="picker-label">教材版本</view>
+        <view class="picker-options">
+          <view
+            wx:for="{{versions}}"
+            wx:key="*this"
+            class="option {{selection.version === item ? 'active' : ''}}"
+            data-type="version"
+            data-value="{{item}}"
+            bindtap="onSelect"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="picker-row">
+        <view class="picker-label">学段</view>
+        <view class="picker-options">
+          <view
+            wx:for="{{stages}}"
+            wx:key="*this"
+            class="option {{selection.stage === item ? 'active' : ''}}"
+            data-type="stage"
+            data-value="{{item}}"
+            bindtap="onSelect"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="picker-row">
+        <view class="picker-label">年级</view>
+        <view class="picker-options">
+          <view
+            wx:for="{{grades}}"
+            wx:key="*this"
+            class="option option-round {{selection.grade === item ? 'active' : ''}}"
+            data-type="grade"
+            data-value="{{item}}"
+            bindtap="onSelect"
+          >{{gradeLabels[index] || ''}}</view>
+        </view>
+      </view>
+
+      <view class="picker-row">
+        <view class="picker-label">学期</view>
+        <view class="picker-options">
+          <view
+            wx:for="{{terms}}"
+            wx:key="*this"
+            class="option {{selection.term === item ? 'active' : ''}}"
+            data-type="term"
+            data-value="{{item}}"
+            bindtap="onSelect"
+          >{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="picker-footer">
+      <view class="confirm-btn {{canConfirm ? '' : 'disabled'}}" bindtap="onConfirm">确认选择</view>
+    </view>
+  </view>
+</view>

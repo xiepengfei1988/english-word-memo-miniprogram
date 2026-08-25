@@ -1,0 +1,243 @@
+/* ===== 全局设计令牌 Design Tokens ===== */
+page {
+  --primary: #87CEEB;
+  --primary-light: #B0E0F6;
+  --primary-dark: #5BAED6;
+  --secondary: #4A90D9;
+  --accent: #FFD700;
+  --success: #7ED68A;
+  --success-light: #D4F5D4;
+  --warning: #FFB347;
+  --error: #FF6B6B;
+
+  --neutral-50: #FAFBFC;
+  --neutral-100: #F5F7FA;
+  --neutral-200: #EDF0F5;
+  --neutral-300: #D8DDE6;
+  --neutral-400: #A8B2C1;
+  --neutral-500: #7A8799;
+  --neutral-600: #5A6678;
+  --neutral-700: #3D4A5C;
+  --neutral-800: #2C3644;
+  --neutral-900: #1A2332;
+
+  --surface: #FFFFFF;
+  --surface-secondary: #F5F9FC;
+  --background: #F0F6FB;
+
+  --text-primary: #1A2332;
+  --text-secondary: #5A6678;
+  --text-tertiary: #A8B2C1;
+  --text-inverse: #FFFFFF;
+  --text-link: #4A90D9;
+
+  --border-light: #EDF0F5;
+  --border-default: #D8DDE6;
+
+  --progress-bg: #E8F4FD;
+  --progress-fill: #4A90D9;
+  --progress-complete: #7ED68A;
+  --not-started-track: #E8ECF1;
+  --not-started-fill: #D0D5DD;
+  --banner-bg: #F5F7FA;
+
+  --radius-sm: 16rpx;
+  --radius-md: 24rpx;
+  --radius-lg: 32rpx;
+  --radius-xl: 40rpx;
+  --radius-2xl: 48rpx;
+  --radius-full: 9999rpx;
+
+  --space-xs: 8rpx;
+  --space-sm: 16rpx;
+  --space-md: 24rpx;
+  --space-base: 32rpx;
+  --space-lg: 40rpx;
+  --space-xl: 48rpx;
+  --space-2xl: 64rpx;
+
+  --shadow-sm: 0 2rpx 6rpx rgba(26, 35, 50, 0.06);
+  --shadow-md: 0 8rpx 24rpx rgba(26, 35, 50, 0.08);
+  --shadow-lg: 0 16rpx 48rpx rgba(26, 35, 50, 0.1);
+  --shadow-card: 0 4rpx 16rpx rgba(26, 35, 50, 0.06);
+  --shadow-primary: 0 4rpx 16rpx rgba(74, 144, 217, 0.24);
+
+  --font-xs: 22rpx;
+  --font-sm: 24rpx;
+  --font-base: 28rpx;
+  --font-md: 30rpx;
+  --font-lg: 34rpx;
+  --font-xl: 40rpx;
+  --font-2xl: 48rpx;
+  --font-3xl: 56rpx;
+  --font-4xl: 64rpx;
+
+  --nav-height: 88rpx;
+  --tab-bar-height: 100rpx;
+  --safe-bottom: env(safe-area-inset-bottom, 0rpx);
+
+  background: var(--background);
+  color: var(--text-primary);
+  font-size: var(--font-base);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ===== 页面容器 ===== */
+.page {
+  min-height: 100vh;
+  padding: var(--space-base);
+  padding-bottom: calc(var(--tab-bar-height) + var(--safe-bottom) + var(--space-base));
+  box-sizing: border-box;
+}
+
+.page-no-pad {
+  padding: 0;
+}
+
+/* ===== 通用卡片 ===== */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-base);
+  box-shadow: var(--shadow-card);
+}
+
+/* ===== 按钮系统 ===== */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: var(--radius-md);
+  font-size: var(--font-base);
+  font-weight: 600;
+  border: none;
+  box-sizing: border-box;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--secondary);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-primary);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--secondary);
+  border: 2rpx solid var(--secondary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 2rpx solid var(--border-default);
+}
+
+/* ===== 顶部导航栏（自定义） ===== */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: var(--surface);
+  border-bottom: 2rpx solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-base);
+  box-sizing: border-box;
+}
+
+.nav-bar-left,
+.nav-bar-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+
+.nav-bar-left {
+  left: var(--space-base);
+}
+
+.nav-bar-right {
+  right: var(--space-base);
+}
+
+.nav-bar-title {
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nav-icon-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-icon-btn::after {
+  border: none;
+}
+
+.nav-back-icon {
+  width: 40rpx;
+  height: 40rpx;
+  border-left: 6rpx solid var(--text-primary);
+  border-bottom: 6rpx solid var(--text-primary);
+  transform: rotate(45deg);
+}
+
+/* ===== 底部安全区占位 ===== */
+.safe-bottom {
+  padding-bottom: calc(var(--safe-bottom) + var(--space-base));
+}
+
+/* ===== 辅助类 ===== */
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary { color: var(--text-tertiary); }
+.text-link { color: var(--text-link); }
+.text-success { color: var(--success); }
+
+.bg-primary { background: var(--primary); }
+.bg-secondary { background: var(--secondary); }
+.bg-surface { background: var(--surface); }
+.bg-background { background: var(--background); }
+
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.flex-1 { flex: 1; }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+
+.hidden { display: none; }

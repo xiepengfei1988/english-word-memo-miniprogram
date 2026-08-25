@@ -1,0 +1,189 @@
+.wordcard-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  padding-bottom: calc(136rpx + var(--safe-bottom));
+}
+
+/* 自定义顶部导航栏 */
+.custom-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 2rpx solid var(--border-light);
+}
+
+.nav-inner {
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-base);
+  position: relative;
+}
+
+.nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  width: 20rpx;
+  height: 20rpx;
+  border-left: 6rpx solid var(--text-primary);
+  border-bottom: 6rpx solid var(--text-primary);
+  transform: rotate(45deg);
+}
+
+.nav-progress {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--font-sm);
+  color: var(--neutral-500);
+  font-weight: 500;
+}
+
+.nav-spacer {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.card-content {
+  position: relative;
+  padding: var(--space-md);
+  padding-bottom: 60rpx;
+}
+
+.nav-placeholder {
+  flex-shrink: 0;
+}
+
+/* 滚动内容区 */
+.card-scroll-wrapper {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.word-counter {
+  text-align: center;
+  padding: var(--space-md) 0;
+  font-size: var(--font-sm);
+  color: var(--text-tertiary);
+}
+
+/* 底部控制栏 */
+.card-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 2rpx solid var(--border-light);
+  padding: var(--space-md) var(--space-base) calc(var(--space-md) + var(--safe-bottom));
+  display: flex;
+  gap: var(--space-md);
+  z-index: 50;
+}
+
+.card-controls .fav-btn {
+  flex-shrink: 0;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #D8DDE6;
+  background: #F5F7FA;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.card-controls .fav-btn:active {
+  opacity: 0.8;
+  transform: scale(0.92);
+}
+
+.card-controls .fav-star {
+  width: 40rpx;
+  height: 40rpx;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNEOERERTYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cG9seWdvbiBwb2ludHM9IjEyIDIgMTUuMDkgOC4yNiAyMiA5LjI3IDE3IDE0LjE0IDE4LjE4IDIxLjAyIDEyIDE3Ljc3IDUuODIgMjEuMDIgNyAxNC4xNCAyIDkuMjcgOC45MSA4LjI2IDEyIDIiLz48L3N2Zz4=");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.card-controls .fav-btn.filled {
+  border-color: #FFE89A;
+  background: #FFFBE6;
+}
+
+.card-controls .fav-btn.filled .fav-star {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjRkZENzAwIiBzdHJva2U9IiNGRkQ3MDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cG9seWdvbiBwb2ludHM9IjEyIDIgMTUuMDkgOC4yNiAyMiA5LjI3IDE3IDE0LjE0IDE4LjE4IDIxLjAyIDEyIDE3Ljc3IDUuODIgMjEuMDIgNyAxNC4xNCAyIDkuMjcgOC45MSA4LjI2IDEyIDIiLz48L3N2Zz4=");
+}
+
+.card-controls .btn {
+  flex: 1;
+  height: 96rpx;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  font-size: var(--font-base);
+  font-weight: 600;
+  border: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.card-controls .btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.prev-btn {
+  background: var(--neutral-100);
+  color: #5A6678;
+  box-shadow: var(--shadow-sm);
+}
+
+.next-btn {
+  background: var(--secondary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-primary);
+}
+
+.prev-btn.btn-disabled {
+  background: var(--neutral-100);
+  color: #C0C6CF;
+  box-shadow: none;
+}
+
+.next-btn.btn-disabled {
+  background: var(--neutral-200);
+  color: #AAB2BD;
+  box-shadow: none;
+}
+
+.arrow {
+  width: 16rpx;
+  height: 16rpx;
+  border-left: 6rpx solid currentColor;
+  border-bottom: 6rpx solid currentColor;
+}
+
+.arrow-left {
+  transform: rotate(45deg);
+}
+
+.arrow-right {
+  transform: rotate(-135deg);
+}

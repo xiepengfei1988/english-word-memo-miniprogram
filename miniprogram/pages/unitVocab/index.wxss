@@ -1,0 +1,131 @@
+.unit-vocab-page {
+  min-height: 100vh;
+  background: #F0F6FB;
+}
+
+/* ===== 自定义导航栏 ===== */
+.custom-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: #FFFFFF;
+  border-bottom: 2rpx solid #EDF0F5;
+}
+
+.nav-inner {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32rpx;
+}
+
+.nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.back-icon {
+  width: 24rpx;
+  height: 24rpx;
+  border-left: 4rpx solid #1A2332;
+  border-bottom: 4rpx solid #1A2332;
+  transform: rotate(45deg);
+  margin-left: 8rpx;
+}
+
+.nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A2332;
+}
+
+.nav-spacer {
+  width: 64rpx;
+}
+
+.nav-placeholder {
+  flex-shrink: 0;
+}
+
+/* ===== 单元网格 ===== */
+.unit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+  padding: 32rpx;
+}
+
+.unit-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  transition: transform 0.2s;
+}
+
+.unit-card:active {
+  transform: scale(0.97);
+}
+
+.unit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.unit-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1A2332;
+}
+
+.unit-badge {
+  font-size: 20rpx;
+  color: #4A90D9;
+  background: rgba(74, 144, 217, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.unit-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  font-size: 22rpx;
+  color: #A8B2C1;
+}
+
+.unit-progress-bar {
+  height: 8rpx;
+  background: #EDF0F5;
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-top: 8rpx;
+}
+
+.unit-progress-fill {
+  height: 100%;
+  background: #4A90D9;
+  border-radius: 4rpx;
+  transition: width 0.3s;
+}
+
+.unit-loading,
+.unit-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 120rpx 0;
+  font-size: 28rpx;
+  color: #A8B2C1;
+}

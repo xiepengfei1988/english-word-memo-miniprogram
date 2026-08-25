@@ -1,0 +1,137 @@
+<view class="page page-no-pad index-page">
+  <!-- 顶部导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-title-group">
+        <view class="nav-title">{{guestMode ? '单词记忆' : bookTitle}}</view>
+        <view class="nav-switch" bindtap="openBookPicker">
+          <view class="switch-icon"></view>
+          <text>切换</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navHeight}}px;"></view>
+
+  <!-- 游客提示横幅 -->
+  <view wx:if="{{guestMode}}" class="guest-banner">
+    <view class="guest-banner-text">当前为游客预览模式，登录后可使用记忆学习</view>
+    <button class="guest-banner-btn" bindtap="goLogin">去登录</button>
+  </view>
+
+  <!-- 主业务卡片：教材信息 + 今日计划 -->
+  <view class="plan-card">
+    <view class="plan-book">
+      <image class="book-cover" src="{{summary.book.cover || defaultCover}}" mode="aspectFill" binderror="onCoverError" />
+      <view class="book-info">
+        <view class="book-name">{{bookTitle}}</view>
+        <view class="book-term">{{termText}}</view>
+        <view class="book-tags">
+          <view class="tag tag-learned">已学 {{summary.learnedCount}}词</view>
+          <view class="tag tag-remain">待学 {{summary.remainCount}}词</view>
+        </view>
+        <view class="book-cycle" wx:if="{{!planEmpty}}">预估学习周期: {{summary.estimateDays}}天</view>
+      </view>
+    </view>
+
+    <view class="plan-today">
+      <view class="plan-today-header">
+        <text class="plan-today-title">今日学习任务</text>
+        <text class="plan-modify" bindtap="goPlanEdit">修改计划</text>
+      </view>
+
+      <!-- 空计划状态 -->
+      <view wx:if="{{planEmpty && !guestMode}}" class="plan-empty" bindtap="goPlanEdit">
+        <view class="plan-empty-icon">📋</view>
+        <view class="plan-empty-text">还没有设置学习计划，请点击修改计划选择单词</view>
+      </view>
+
+      <view wx:else class="plan-stats">
+        <view class="stat-item">
+          <view class="stat-dot dot-new"></view>
+          <text>今日新词 {{summary.todayNewCount}}</text>
+        </view>
+        <view class="stat-item">
+          <view class="stat-dot dot-review"></view>
+          <text>今日复习 {{summary.todayReviewCount}}</text>
+        </view>
+        <view class="stat-item stat-pending" wx:if="{{summary.pendingCount > 0}}">
+          <view class="stat-dot dot-pending"></view>
+          <text>遗留待学 {{summary.pendingCount}}词</text>
+        </view>
+      </view>
+
+      <view class="plan-actions">
+        <button class="action-btn btn-learn {{(learnDisabled || guestMode) ? 'btn-disabled' : ''}}" bindtap="onLearnTap">学习</button>
+        <button class="action-btn btn-review {{(reviewDisabled || guestMode) ? 'btn-disabled' : ''}}" bindtap="onReviewTap">复习</button>
+      </view>
+      <view class="guest-tip" wx:if="{{guestMode}}">登录后可使用艾宾浩斯记忆学习功能</view>
+    </view>
+  </view>
+
+  <!-- 记单词功能卡 -->
+  <view class="feature-card">
+    <view class="feature-header">
+      <text class="feature-title">记单词</text>
+      <text class="feature-sub">趣味闯关，巧记单词</text>
+    </view>
+    <view class="feature-grid">
+      <view class="feature-item feature-active" bindtap="goUnitVocab">
+        <view class="feature-left-bar"></view>
+        <view class="feature-icon icon-vocab">
+          <view class="icon-book"></view>
+        </view>
+        <view class="feature-texts">
+          <view class="feature-name">单元词汇表</view>
+          <view class="feature-desc">全看学期所有单词</view>
+        </view>
+      </view>
+      <view class="feature-item feature-placeholder" bindtap="onComingSoon">
+        <view class="feature-icon icon-plain">
+          <view class="icon-edit"></view>
+        </view>
+        <view class="feature-texts">
+          <view class="feature-name">课后练习</view>
+          <view class="feature-desc">敬请期待</view>
+        </view>
+      </view>
+      <view class="feature-item feature-placeholder" bindtap="onComingSoon">
+        <view class="feature-icon icon-plain">
+          <view class="icon-game"></view>
+        </view>
+        <view class="feature-texts">
+          <view class="feature-name">单词消消乐</view>
+          <view class="feature-desc">敬请期待</view>
+        </view>
+      </view>
+      <view class="feature-item feature-placeholder" bindtap="onComingSoon">
+        <view class="feature-icon icon-plain">
+          <view class="icon-idea"></view>
+        </view>
+        <view class="feature-texts">
+          <view class="feature-name">单词巧记</view>
+          <view class="feature-desc">敬请期待</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 断点续学确认弹窗 -->
+  <view class="modal-mask" wx:if="{{showResumeModal}}" bindtap="onResumeCancel">
+    <view class="modal-dialog" catchtap="stopTap">
+      <view class="modal-emoji">📚</view>
+      <view class="modal-title">继续学习</view>
+      <view class="modal-desc">检测到您上次学习未完成，是否继续上次的学习进度？</view>
+      <button class="modal-btn modal-btn-primary" bindtap="onResumeConfirm">继续学习</button>
+      <button class="modal-btn modal-btn-plain" bindtap="onResumeCancel">重新开始</button>
+    </view>
+  </view>
+
+  <!-- 教材选择器 -->
+  <book-picker
+    visible="{{showPicker}}"
+    showClose="{{false}}"
+    bind:confirm="onPickerConfirm"
+    bind:cancel="onPickerCancel"
+  />
+</view>

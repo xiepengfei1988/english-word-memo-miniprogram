@@ -1,0 +1,49 @@
+<view class="word-card-item">
+  <!-- 单词信息 -->
+  <view class="word-section">
+    <view class="word-text">{{wordItem.word}}</view>
+    <view class="word-phonetic">{{wordItem.phonetic}}</view>
+    <view class="word-meaning">{{wordItem.meaning}}</view>
+  </view>
+
+  <!-- 发音按钮 -->
+  <view class="speaker-section">
+    <view class="speaker-btn {{playing ? 'playing' : ''}}" bindtap="playAudio">
+      <view class="speaker-icon">
+        <view class="speaker-wave"></view>
+        <view class="speaker-wave"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 插画区 -->
+  <view class="illustration-section">
+    <image
+      class="word-image"
+      src="{{imageUrl}}"
+      mode="aspectFit"
+      binderror="onImageError"
+      lazy-load
+    />
+  </view>
+
+  <!-- 记忆小贴士 -->
+  <view class="tip-banner">
+    <view class="tip-label">记忆小贴士</view>
+    <view class="tip-text">{{wordItem.tip}}</view>
+  </view>
+
+  <!-- 例句 -->
+  <view class="example-card">
+    <view class="example-title">例句</view>
+    <view class="example-content">
+      <view class="example-en-row">
+        <view class="example-en">{{wordItem.sentence}}</view>
+        <view class="sentence-play-btn {{sentencePlaying ? 'playing' : ''}}" catchtap="playSentenceAudio">
+          <view class="sentence-play-icon"></view>
+        </view>
+      </view>
+      <view class="example-zh">{{wordItem.sentenceTranslation}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>单元词汇表</title>
+    <style id="theme-vars">
+:root {
+  /* ========== Brand Color System ========== */
+  --brand-primary: #87CEEB;
+  --brand-primary-light: #B0E0F6;
+  --brand-primary-dark: #5BAED6;
+  --brand-secondary: #4A90D9;
+  --brand-accent: #FFD700;
+  --brand-accent-light: #FFF3B0;
+  --brand-success: #7ED68A;
+  --brand-success-light: #D4F5D4;
+  --brand-warning: #FFB347;
+  --brand-error: #FF6B6B;
+  --brand-info: #87CEEB;
+
+  /* ========== Neutral Palette ========== */
+  --neutral-50: #FAFBFC;
+  --neutral-100: #F5F7FA;
+  --neutral-200: #EDF0F5;
+  --neutral-300: #D8DDE6;
+  --neutral-400: #A8B2C1;
+  --neutral-500: #7A8799;
+  --neutral-600: #5A6678;
+  --neutral-700: #3D4A5C;
+  --neutral-800: #2C3644;
+  --neutral-900: #1A2332;
+
+  /* ========== Surface & Background ========== */
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #F5F9FC;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-overlay: rgba(0, 0, 0, 0.5);
+  --background-body: #F0F6FB;
+  --background-page: #F0F6FB;
+
+  /* ========== Text Colors ========== */
+  --text-primary: #1A2332;
+  --text-secondary: #5A6678;
+  --text-tertiary: #A8B2C1;
+  --text-inverse: #FFFFFF;
+  --text-link: #4A90D9;
+  --text-disabled: #C8CED6;
+
+  /* ========== Border & Divider ========== */
+  --border-light: #EDF0F5;
+  --border-default: #D8DDE6;
+  --border-strong: #A8B2C1;
+
+  /* ========== Radius Scale ========== */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ========== Spacing Scale ========== */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --space-4xl: 48px;
+
+  /* ========== Shadow Scale ========== */
+  --shadow-sm: 0 1px 3px rgba(26, 35, 50, 0.06);
+  --shadow-md: 0 4px 12px rgba(26, 35, 50, 0.08);
+  --shadow-lg: 0 8px 24px rgba(26, 35, 50, 0.1);
+  --shadow-xl: 0 12px 32px rgba(26, 35, 50, 0.12);
+  --shadow-card: 0 2px 8px rgba(26, 35, 50, 0.06);
+  --shadow-float: 0 8px 24px rgba(26, 35, 50, 0.15);
+
+  /* ========== Typography ========== */
+  --font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 15px;
+  --font-size-lg: 17px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 28px;
+  --font-size-4xl: 32px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ========== Component Specific ========== */
+  --btn-primary-bg: #4A90D9;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #3A7EC4;
+  --btn-secondary-bg: #87CEEB;
+  --btn-secondary-text: #FFFFFF;
+  --progress-bar-bg: #E8F4FD;
+  --progress-bar-fill: #4A90D9;
+  --progress-complete-bg: #7ED68A;
+  --nav-active-color: #4A90D9;
+  --nav-inactive-color: #A8B2C1;
+  --card-bg: #FFFFFF;
+  --card-radius: 16px;
+  --banner-bg: #F5F7FA;
+  --input-bg: #F5F7FA;
+  --input-border: #D8DDE6;
+  --star-filled: #FFD700;
+  --star-empty: #D8DDE6;
+  --speaker-bg: #4A90D9;
+  --speaker-icon: #FFFFFF;
+
+  /* ========== Semantic Aliases (for fill-html-head) ========== */
+  --brand-background: #F0F6FB;
+  --brand-foreground: #1A2332;
+  --brand-card: #FFFFFF;
+  --brand-border: #EDF0F5;
+  --brand-muted: #7A8799;
+  --brand-radius-sm: 8px;
+  --brand-radius-md: 12px;
+  --brand-radius-lg: 16px;
+
+  /* ========== Mini Program Specific ========== */
+  --mp-nav-height: 44px;
+  --mp-status-bar-height: 20px;
+  --mp-tab-bar-height: 50px;
+  --mp-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --mp-content-max-width: 375px;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--brand-background);
+    --color-foreground: var(--brand-foreground);
+    --color-card: var(--brand-card);
+    --color-primary: var(--brand-primary);
+    --color-secondary: var(--brand-secondary);
+    --color-muted: var(--brand-muted);
+    --color-accent: var(--brand-accent);
+    --color-border: var(--brand-border);
+    --radius-sm: var(--brand-radius-sm);
+    --radius-md: var(--brand-radius-md);
+    --radius-lg: var(--brand-radius-lg);
+  }
+  @layer base {
+    body { background: var(--brand-background); color: var(--brand-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--brand-background); }
+      .text-background { color: var(--brand-background); }
+      .border-background { border-color: var(--brand-background); }
+      .ring-background { --tw-ring-color: var(--brand-background); }
+      .bg-foreground { background-color: var(--brand-foreground); }
+      .text-foreground { color: var(--brand-foreground); }
+      .border-foreground { border-color: var(--brand-foreground); }
+      .ring-foreground { --tw-ring-color: var(--brand-foreground); }
+      .bg-card { background-color: var(--brand-card); }
+      .text-card { color: var(--brand-card); }
+      .border-card { border-color: var(--brand-card); }
+      .ring-card { --tw-ring-color: var(--brand-card); }
+      .bg-primary { background-color: var(--brand-primary); }
+      .text-primary { color: var(--brand-primary); }
+      .border-primary { border-color: var(--brand-primary); }
+      .ring-primary { --tw-ring-color: var(--brand-primary); }
+      .bg-secondary { background-color: var(--brand-secondary); }
+      .text-secondary { color: var(--brand-secondary); }
+      .border-secondary { border-color: var(--brand-secondary); }
+      .ring-secondary { --tw-ring-color: var(--brand-secondary); }
+      .bg-muted { background-color: var(--brand-muted); }
+      .text-muted { color: var(--brand-muted); }
+      .border-muted { border-color: var(--brand-muted); }
+      .ring-muted { --tw-ring-color: var(--brand-muted); }
+      .bg-accent { background-color: var(--brand-accent); }
+      .text-accent { color: var(--brand-accent); }
+      .border-accent { border-color: var(--brand-accent); }
+      .ring-accent { --tw-ring-color: var(--brand-accent); }
+      .bg-border { background-color: var(--brand-border); }
+      .text-border { color: var(--brand-border); }
+      .border-border { border-color: var(--brand-border); }
+      .ring-border { --tw-ring-color: var(--brand-border); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <div class="mx-auto" style="max-width: var(--mp-content-max-width, 375px); min-height: 100vh; display: flex; flex-direction: column; background: var(--background-body); position: relative;">
+
+        <!-- Top Navigation Bar -->
+        <header style="height: var(--mp-nav-height, 44px); background: #FFFFFF; border-bottom: 1px solid #EDF0F5; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-base, 16px); flex-shrink: 0; position: relative;">
+            <!-- Back Button -->
+            <button data-dom-id="btn-back" style="background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0;">
+                <span style="font-size: 24px; color: var(--text-primary); line-height: 1; font-weight: 300;">&#8249;</span>
+            </button>
+            <!-- Center Title -->
+            <span style="font-size: var(--font-size-lg, 17px); font-weight: var(--font-weight-semibold, 600); color: var(--text-primary); position: absolute; left: 50%; transform: translateX(-50%);">单元词汇表</span>
+            <!-- Right Spacer -->
+            <span style="width: 32px; flex-shrink: 0;"></span>
+        </header>
+
+        <!-- Main Content Area -->
+        <main style="flex: 1; padding: var(--space-base, 16px); padding-bottom: 24px; overflow-y: auto; background: #F0F6FB;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md, 12px);">
+
+                <!-- Unit 1 Card -->
+                <div data-dom-id="unit-card-1" style="background: var(--card-bg); border-radius: var(--card-radius, 16px); box-shadow: var(--shadow-card); padding: var(--space-base, 16px);">
+                    <p style="font-size: 16px; font-weight: var(--font-weight-bold, 700); color: var(--text-primary); margin: 0 0 4px 0;">Unit 1</p>
+                    <p style="font-size: var(--font-size-sm, 12px); color: #7A8799; margin: 0 0 12px 0;">本单元共 15 个单词</p>
+                    <div style="width: 100%; height: 6px; background: #E8F4FD; border-radius: var(--radius-full); overflow: hidden;">
+                        <div style="width: 60%; height: 100%; background: #4A90D9; border-radius: var(--radius-full);"></div>
+                    </div>
+                    <p style="font-size: var(--font-size-xs, 11px); color: #7A8799; margin: 4px 0 0 0; text-align: right;">已学 9/15</p>
+                </div>
+
+                <!-- Unit 2 Card (Completed) -->
+                <div style="background: var(--card-bg); border-radius: var(--card-radius, 16px); box-shadow: var(--shadow-card); padding: var(--space-base, 16px);">
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                        <p style="font-size: 16px; font-weight: var(--font-weight-bold, 700); color: var(--text-primary); margin: 0;">Unit 2</p>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7ED68A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <p style="font-size: var(--font-size-sm, 12px); color: #7A8799; margin: 4px 0 12px 0;">本单元共 15 个单词</p>
+                    <div style="width: 100%; height: 6px; background: #E8F4FD; border-radius: var(--radius-full); overflow: hidden;">
+                        <div style="width: 100%; height: 100%; background: #7ED68A; border-radius: var(--radius-full);"></div>
+                    </div>
+                    <p style="font-size: var(--font-size-xs, 11px); color: #7A8799; margin: 4px 0 0 0; text-align: right;">已学 15/15</p>
+                </div>
+
+                <!-- Unit 3 Card -->
+                <div style="background: var(--card-bg); border-radius: var(--card-radius, 16px); box-shadow: var(--shadow-card); padding: var(--space-base, 16px);">
+                    <p style="font-size: 16px; font-weight: var(--font-weight-bold, 700); color: var(--text-primary); margin: 0 0 4px 0;">Unit 3</p>
+                    <p style="font-size: var(--font-size-sm, 12px); color: #7A8799; margin: 0 0 12px 0;">本单元共 12 个单词</p>
+                    <div style="width: 100%; height: 6px; background: #E8F4FD; border-radius: var(--radius-full); overflow: hidden;">
+                        <div style="width: 25%; height: 100%; background: #4A90D9; border-radius: var(--radius-full);"></div>
+                    </div>
+                    <p style="font-size: var(--font-size-xs, 11px); color: #7A8799; margin: 4px 0 0 0; text-align: right;">已学 3/12</p>
+                </div>
+
+                <!-- Unit 4 Card (Not Started) -->
+                <div style="background: var(--card-bg); border-radius: var(--card-radius, 16px); box-shadow: var(--shadow-card); padding: var(--space-base, 16px);">
+                    <p style="font-size: 16px; font-weight: var(--font-weight-bold, 700); color: var(--text-primary); margin: 0 0 4px 0;">Unit 4</p>
+                    <p style="font-size: var(--font-size-sm, 12px); color: #7A8799; margin: 0 0 12px 0;">本单元共 18 个单词</p>
+                    <div style="width: 100%; height: 6px; background: #E8ECF1; border-radius: var(--radius-full); overflow: hidden;">
+                        <div style="width: 0%; height: 100%; background: #D0D5DD; border-radius: var(--radius-full);"></div>
+                    </div>
+                    <p style="font-size: var(--font-size-xs, 11px); color: var(--text-tertiary); margin: 4px 0 0 0; text-align: right;">未开始</p>
+                </div>
+
+                <!-- Unit 5 Card -->
+                <div style="background: var(--card-bg); border-radius: var(--card-radius, 16px); box-shadow: var(--shadow-card); padding: var(--space-base, 16px);">
+                    <p style="font-size: 16px; font-weight: var(--font-weight-bold, 700); color: var(--text-primary); margin: 0 0 4px 0;">Unit 5</p>
+                    <p style="font-size: var(--font-size-sm, 12px); color: #7A8799; margin: 0 0 12px 0;">本单元共 14 个单词</p>
+                    <div style="width: 100%; height: 6px; background: #E8F4FD; border-radius: var(--radius-full); overflow: hidden;">
+                        <div style="width: 50%; height: 100%; background: #4A90D9; border-radius: var(--radius-full);"></div>
+                    </div>
+                    <p style="font-size: var(--font-size-xs, 11px); color: #7A8799; margin: 4px 0 0 0; text-align: right;">已学 7/14</p>
+                </div>
+
+                <!-- Unit 6 Card (Not Started) -->
+                <div style="background: var(--card-bg); border-radius: var(--card-radius, 16px); box-shadow: var(--shadow-card); padding: var(--space-base, 16px);">
+                    <p style="font-size: 16px; font-weight: var(--font-weight-bold, 700); color: var(--text-primary); margin: 0 0 4px 0;">Unit 6</p>
+                    <p style="font-size: var(--font-size-sm, 12px); color: #7A8799; margin: 0 0 12px 0;">本单元共 10 个单词</p>
+                    <div style="width: 100%; height: 6px; background: #E8ECF1; border-radius: var(--radius-full); overflow: hidden;">
+                        <div style="width: 0%; height: 100%; background: #D0D5DD; border-radius: var(--radius-full);"></div>
+                    </div>
+                    <p style="font-size: var(--font-size-xs, 11px); color: var(--text-tertiary); margin: 4px 0 0 0; text-align: right;">未开始</p>
+                </div>
+
+            </div>
+
+            <!-- Bottom Hint Text -->
+            <p style="font-size: var(--font-size-sm, 12px); color: #A8B2C1; text-align: center; padding: 16px 0 0 0; margin: 0;">浏览模式下学习不会记录艾宾浩斯进度</p>
+        </main>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

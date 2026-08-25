@@ -1,0 +1,248 @@
+.quiz-page {
+  min-height: 100vh;
+  background: #F0F6FB;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== 自定义导航栏 ===== */
+.custom-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: #FFFFFF;
+  border-bottom: 2rpx solid #EDF0F5;
+}
+
+.nav-inner {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32rpx;
+  position: relative;
+}
+
+.nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  width: 20rpx;
+  height: 20rpx;
+  border-left: 6rpx solid #1A2332;
+  border-bottom: 6rpx solid #1A2332;
+  transform: rotate(45deg);
+}
+
+.nav-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A2332;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.nav-spacer {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.nav-placeholder {
+  flex-shrink: 0;
+}
+
+/* ===== 单词展示区 ===== */
+.quiz-word-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 32rpx 32rpx;
+  gap: 12rpx;
+}
+
+.quiz-word {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1A2332;
+}
+
+.quiz-phonetic {
+  font-size: 28rpx;
+  color: #A8B2C1;
+}
+
+/* 喇叭按钮 - 实心圆风格 */
+.speaker-btn {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #4A90D9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 217, 0.3);
+}
+
+.speaker-btn:active {
+  transform: scale(0.92);
+}
+
+.speaker-btn.playing {
+  background: #FF9800;
+  box-shadow: 0 4rpx 16rpx rgba(255, 152, 0, 0.3);
+}
+
+.speaker-icon {
+  position: relative;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.speaker-icon::before {
+  content: "";
+  display: block;
+  width: 40rpx;
+  height: 40rpx;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlnb24gcG9pbnRzPSIxMSA1IDYgOSAyIDkgMiAxNSA2IDE1IDExIDE5IDExIDUiLz48cGF0aCBkPSJNMTUuNTQgOC40NmE1IDUgMCAwIDEgMCA3LjA3Ii8+PHBhdGggZD0iTTE5LjA3IDQuOTNhMTAgMTAgMCAwIDEgMCAxNC4xNCIvPjwvc3ZnPg==");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.speaker-wave {
+  position: absolute;
+  right: -6rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-top: 4rpx solid #FFFFFF;
+  border-right: 4rpx solid #FFFFFF;
+  border-radius: 0 50% 0 0;
+  opacity: 0;
+  transform: rotate(45deg);
+}
+
+.speaker-btn.playing .speaker-wave {
+  animation: wave-appear 1s ease-in-out infinite;
+}
+
+.speaker-btn.playing .speaker-wave:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+@keyframes wave-appear {
+  0%, 100% {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.2);
+  }
+}
+
+/* ===== 选项列表 ===== */
+.quiz-options {
+  padding: 0 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  flex: 1;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 28rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  border: 2rpx solid #EDF0F5;
+  transition: all 0.2s;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.option-card:active {
+  transform: scale(0.98);
+}
+
+.option-letter {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: #F0F6FB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #4A90D9;
+  flex-shrink: 0;
+}
+
+.option-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #1A2332;
+  line-height: 1.4;
+}
+
+.option-selected {
+  border-color: #4A90D9;
+  background: rgba(74, 144, 217, 0.05);
+}
+
+.option-correct {
+  border-color: #4CAF50;
+  background: rgba(76, 175, 80, 0.05);
+}
+
+.option-correct .option-letter {
+  background: #4CAF50;
+  color: #FFFFFF;
+}
+
+.option-wrong {
+  border-color: #F44336;
+  background: rgba(244, 67, 54, 0.05);
+}
+
+.option-wrong .option-letter {
+  background: #F44336;
+  color: #FFFFFF;
+}
+
+.option-disabled {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ===== 底部提示 ===== */
+.quiz-tip {
+  text-align: center;
+  padding: 24rpx 32rpx calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.tip-text-wrong {
+  font-size: 28rpx;
+  color: #F44336;
+  font-weight: 500;
+}
+
+.tip-text-correct {
+  font-size: 28rpx;
+  color: #4CAF50;
+  font-weight: 500;
+}

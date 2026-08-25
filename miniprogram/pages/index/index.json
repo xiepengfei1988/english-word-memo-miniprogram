@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "unit-card": "/components/unitCard/index",
+    "book-picker": "/components/bookPicker/index"
+  }
+}

@@ -1,0 +1,35 @@
+<view class="page wordbook-page">
+  <!-- 游客提示 -->
+  <view wx:if="{{guestMode}}" class="guest-block">
+    <view class="guest-title">游客模式不展示生词本</view>
+    <view class="guest-desc">登录后可收藏并管理你的生词</view>
+    <button class="btn btn-primary" bindtap="goLogin">去登录</button>
+  </view>
+
+  <!-- 生词本内容 -->
+  <block wx:else>
+    <!-- 加载状态 -->
+    <view class="wordbook-loading" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <view class="loading-text">正在加载生词本…</view>
+    </view>
+
+    <view class="wordbook-list" wx:if="{{!loading && words.length}}">
+      <view class="wordbook-item" wx:for="{{words}}" wx:key="id" hover-class="item-active" hover-stay-time="100">
+        <view class="wordbook-info">
+          <view class="wordbook-word">{{item.word}}</view>
+          <view class="wordbook-meaning">{{item.meaning}}</view>
+          <view class="wordbook-tag">{{item.bookLabel}}</view>
+        </view>
+        <view class="btn-unfavorite" data-id="{{item.id}}" catchtap="unfavorite">取消收藏</view>
+      </view>
+    </view>
+
+    <view class="wordbook-empty" wx:if="{{!loading && !words.length && !guestMode}}">
+      <view class="empty-icon">★</view>
+      <view class="empty-text">还没有收藏生词</view>
+      <view class="empty-desc">遇到难记的单词，点击收藏即可加入生词本</view>
+      <button class="btn btn-primary empty-btn" bindtap="goStudy">去学习</button>
+    </view>
+  </block>
+</view>

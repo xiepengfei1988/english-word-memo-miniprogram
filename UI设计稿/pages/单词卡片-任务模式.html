@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>单词卡片-任务模式</title>
+    <style id="theme-vars">
+:root {
+  /* ========== Brand Color System ========== */
+  --brand-primary: #87CEEB;
+  --brand-primary-light: #B0E0F6;
+  --brand-primary-dark: #5BAED6;
+  --brand-secondary: #4A90D9;
+  --brand-accent: #FFD700;
+  --brand-accent-light: #FFF3B0;
+  --brand-success: #7ED68A;
+  --brand-success-light: #D4F5D4;
+  --brand-warning: #FFB347;
+  --brand-error: #FF6B6B;
+  --brand-info: #87CEEB;
+
+  /* ========== Neutral Palette ========== */
+  --neutral-50: #FAFBFC;
+  --neutral-100: #F5F7FA;
+  --neutral-200: #EDF0F5;
+  --neutral-300: #D8DDE6;
+  --neutral-400: #A8B2C1;
+  --neutral-500: #7A8799;
+  --neutral-600: #5A6678;
+  --neutral-700: #3D4A5C;
+  --neutral-800: #2C3644;
+  --neutral-900: #1A2332;
+
+  /* ========== Surface & Background ========== */
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #F5F9FC;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-overlay: rgba(0, 0, 0, 0.5);
+  --background-body: #F0F6FB;
+  --background-page: #F0F6FB;
+
+  /* ========== Text Colors ========== */
+  --text-primary: #1A2332;
+  --text-secondary: #5A6678;
+  --text-tertiary: #A8B2C1;
+  --text-inverse: #FFFFFF;
+  --text-link: #4A90D9;
+  --text-disabled: #C8CED6;
+
+  /* ========== Border & Divider ========== */
+  --border-light: #EDF0F5;
+  --border-default: #D8DDE6;
+  --border-strong: #A8B2C1;
+
+  /* ========== Radius Scale ========== */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ========== Spacing Scale ========== */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --space-4xl: 48px;
+
+  /* ========== Shadow Scale ========== */
+  --shadow-sm: 0 1px 3px rgba(26, 35, 50, 0.06);
+  --shadow-md: 0 4px 12px rgba(26, 35, 50, 0.08);
+  --shadow-lg: 0 8px 24px rgba(26, 35, 50, 0.1);
+  --shadow-xl: 0 12px 32px rgba(26, 35, 50, 0.12);
+  --shadow-card: 0 2px 8px rgba(26, 35, 50, 0.06);
+  --shadow-float: 0 8px 24px rgba(26, 35, 50, 0.15);
+
+  /* ========== Typography ========== */
+  --font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 15px;
+  --font-size-lg: 17px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 28px;
+  --font-size-4xl: 32px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ========== Component Specific ========== */
+  --btn-primary-bg: #4A90D9;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #3A7EC4;
+  --btn-secondary-bg: #87CEEB;
+  --btn-secondary-text: #FFFFFF;
+  --progress-bar-bg: #E8F4FD;
+  --progress-bar-fill: #4A90D9;
+  --progress-complete-bg: #7ED68A;
+  --nav-active-color: #4A90D9;
+  --nav-inactive-color: #A8B2C1;
+  --card-bg: #FFFFFF;
+  --card-radius: 16px;
+  --banner-bg: #F5F7FA;
+  --input-bg: #F5F7FA;
+  --input-border: #D8DDE6;
+  --star-filled: #FFD700;
+  --star-empty: #D8DDE6;
+  --speaker-bg: #4A90D9;
+  --speaker-icon: #FFFFFF;
+
+  /* ========== Task Mode Specific ========== */
+  --task-banner-bg: #FFF3E0;
+  --task-banner-text: #B8860B;
+
+  /* ========== Semantic Aliases (for fill-html-head) ========== */
+  --brand-background: #F0F6FB;
+  --brand-foreground: #1A2332;
+  --brand-card: #FFFFFF;
+  --brand-border: #EDF0F5;
+  --brand-muted: #7A8799;
+  --brand-radius-sm: 8px;
+  --brand-radius-md: 12px;
+  --brand-radius-lg: 16px;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--brand-background);
+    --color-foreground: var(--brand-foreground);
+    --color-card: var(--brand-card);
+    --color-primary: var(--brand-primary);
+    --color-secondary: var(--brand-secondary);
+    --color-muted: var(--brand-muted);
+    --color-accent: var(--brand-accent);
+    --color-border: var(--brand-border);
+    --radius-sm: var(--brand-radius-sm);
+    --radius-md: var(--brand-radius-md);
+    --radius-lg: var(--brand-radius-lg);
+  }
+  @layer base {
+    body { background: var(--brand-background); color: var(--brand-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--brand-background); }
+      .text-background { color: var(--brand-background); }
+      .border-background { border-color: var(--brand-background); }
+      .ring-background { --tw-ring-color: var(--brand-background); }
+      .bg-foreground { background-color: var(--brand-foreground); }
+      .text-foreground { color: var(--brand-foreground); }
+      .border-foreground { border-color: var(--brand-foreground); }
+      .ring-foreground { --tw-ring-color: var(--brand-foreground); }
+      .bg-card { background-color: var(--brand-card); }
+      .text-card { color: var(--brand-card); }
+      .border-card { border-color: var(--brand-card); }
+      .ring-card { --tw-ring-color: var(--brand-card); }
+      .bg-primary { background-color: var(--brand-primary); }
+      .text-primary { color: var(--brand-primary); }
+      .border-primary { border-color: var(--brand-primary); }
+      .ring-primary { --tw-ring-color: var(--brand-primary); }
+      .bg-secondary { background-color: var(--brand-secondary); }
+      .text-secondary { color: var(--brand-secondary); }
+      .border-secondary { border-color: var(--brand-secondary); }
+      .ring-secondary { --tw-ring-color: var(--brand-secondary); }
+      .bg-muted { background-color: var(--brand-muted); }
+      .text-muted { color: var(--brand-muted); }
+      .border-muted { border-color: var(--brand-muted); }
+      .ring-muted { --tw-ring-color: var(--brand-muted); }
+      .bg-accent { background-color: var(--brand-accent); }
+      .text-accent { color: var(--brand-accent); }
+      .border-accent { border-color: var(--brand-accent); }
+      .ring-accent { --tw-ring-color: var(--brand-accent); }
+      .bg-border { background-color: var(--brand-border); }
+      .text-border { color: var(--brand-border); }
+      .border-border { border-color: var(--brand-border); }
+      .ring-border { --tw-ring-color: var(--brand-border); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+
+      /* Speaker button pulse animation */
+      @keyframes speaker-pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(74, 144, 217, 0.4); }
+        50% { box-shadow: 0 0 0 8px rgba(74, 144, 217, 0); }
+      }
+      .speaker-btn {
+        animation: speaker-pulse 2s ease-in-out infinite;
+      }
+      .speaker-btn:active {
+        animation: none;
+        transform: scale(0.92);
+      }
+
+      /* Page wrapper */
+      .page-container {
+        max-width: var(--mp-content-max-width);
+        margin: 0 auto;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--background-body);
+        position: relative;
+      }
+
+      /* Bottom nav safe area */
+      .bottom-nav {
+        padding-bottom: calc(12px + var(--mp-safe-area-bottom));
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+      <div class="page-container">
+
+        <!-- ===== Top Bar (44px) ===== -->
+        <header style="height: var(--mp-nav-height); background: var(--surface-primary); border-bottom: 1px solid var(--border-light);" class="flex items-center px-4 relative z-10 shrink-0">
+          <!-- Back Button -->
+          <button data-dom-id="btn-back" class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-neutral-100 active:bg-neutral-200 transition-colors" style="color: var(--text-primary); font-size: 24px; line-height: 1;" aria-label="返回">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <!-- Progress Text: 新词 + 复习 计数 (centered) -->
+          <span style="font-size: var(--font-size-sm); color: var(--neutral-500); position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap;" data-dom-id="progress-text">新词 1/5 ｜ 复习 2/8</span>
+        </header>
+
+        <!-- ===== Scrollable Content ===== -->
+        <div class="flex-1 overflow-y-auto no-scrollbar" style="padding-bottom: 100px;">
+
+          <!-- Card Content Area -->
+          <div style="max-width: 335px; margin: 0 auto; padding: var(--space-lg) var(--space-base) 0;">
+
+            <!-- Word Display Section -->
+            <section class="text-center" data-dom-id="word-display">
+              <h1 style="font-size: var(--font-size-4xl); font-weight: var(--font-weight-bold); color: var(--text-primary); line-height: var(--line-height-tight);">beautiful</h1>
+              <p style="font-size: var(--font-size-base); color: var(--neutral-500); margin-top: var(--space-xs);">/ˈbjuːtɪfl/</p>
+              <p style="font-size: 18px; font-weight: var(--font-weight-medium); color: var(--text-primary); margin-top: var(--space-sm);">美丽的；漂亮的</p>
+            </section>
+
+            <!-- Pronunciation Button -->
+            <section class="flex flex-col items-center" style="margin-top: var(--space-md);">
+              <button data-dom-id="btn-speak" class="speaker-btn flex items-center justify-center rounded-full transition-all duration-150 active:scale-95" style="width: 48px; height: 48px; background: var(--speaker-bg); box-shadow: var(--shadow-md);" aria-label="播放发音">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--speaker-icon)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none"></path>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none"></path>
+                </svg>
+              </button>
+              <span style="font-size: var(--font-size-xs); color: var(--neutral-400); margin-top: var(--space-xs);">点击播放发音</span>
+            </section>
+
+            <!-- Illustration Area -->
+            <section class="flex justify-center" style="margin-top: var(--space-base);">
+              <div style="width: 260px; height: 260px; border-radius: var(--radius-lg); background: var(--surface-primary); overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+                <img src="../assets/image_1_yi19x4.jpg" alt="beautiful" style="width: 100%; height: 100%; object-fit: contain;">
+              </div>
+            </section>
+
+            <!-- Memory Tip Banner -->
+            <section style="margin-top: var(--space-base);">
+              <div style="background: var(--banner-bg); border-radius: var(--radius-md); padding: var(--space-md) var(--space-base);">
+                <span style="font-size: var(--font-size-xs); color: var(--neutral-400);">💡 记忆小贴士</span>
+                <p style="font-size: 13px; color: var(--neutral-700); margin-top: var(--space-xs); line-height: var(--line-height-normal);">beau(美丽) + ti(充满) + ful(形容词后缀) = beautiful</p>
+              </div>
+            </section>
+
+            <!-- Example Sentence Section (expanded state) -->
+            <section style="margin-top: var(--space-md);" data-dom-id="example-section">
+              <button data-dom-id="btn-toggle-example" class="flex items-center gap-1 w-full text-left" style="font-size: 13px; color: var(--text-link); cursor: pointer; background: none; border: none; padding: 0;">
+                <span>▾ 查看例句</span>
+              </button>
+              <div style="margin-top: var(--space-md); padding-left: var(--space-xs);" data-dom-id="example-content">
+                <p style="font-size: var(--font-size-base); color: var(--text-primary); font-style: italic; line-height: var(--line-height-relaxed);">What a beautiful day!</p>
+                <p style="font-size: 13px; color: #5A8799; margin-top: var(--space-xs); line-height: var(--line-height-normal);">多么美好的一天！</p>
+              </div>
+            </section>
+
+            <!-- Word Counter -->
+            <div class="text-center" style="font-size: var(--font-size-sm); color: var(--neutral-400); margin-top: var(--space-base); padding-bottom: var(--space-sm);" data-dom-id="word-counter">
+              第 1 个 / 共 8 个单词
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===== Bottom Action Bar (task mode: favorite + 下一步) ===== -->
+        <div class="bottom-nav shrink-0" style="position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface-primary); border-top: 1px solid var(--border-light);">
+          <div style="max-width: var(--mp-content-max-width); margin: 0 auto; padding: var(--space-md) var(--space-base) 12px; display: flex; align-items: center; gap: 12px;">
+            <button data-dom-id="btn-favorite" class="flex items-center justify-center rounded-full transition-colors hover:bg-yellow-50" style="width: 48px; height: 48px; background: #FFFBE6; border: 1px solid #FFE89A; flex-shrink: 0;" aria-label="收藏">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--star-filled)" stroke="var(--star-filled)" stroke-width="1.5">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
+            <button data-dom-id="btn-next" class="flex items-center justify-center gap-2 transition-colors duration-150 active:opacity-90" style="flex: 1; height: 48px; background: var(--btn-primary-bg); color: var(--btn-primary-text); border-radius: var(--radius-md); font-size: var(--font-size-base); font-weight: var(--font-weight-semibold); box-shadow: 0 2px 8px rgba(74,144,217,0.3); border: none; cursor: pointer;">
+              <span>下一步</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 48rpx;
+  background: var(--background);
+  box-sizing: border-box;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 600rpx;
+  background: var(--surface);
+  border-radius: var(--radius-2xl);
+  padding: 64rpx;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.login-logo {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.login-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 40rpx;
+  line-height: 1.25;
+}
+
+.login-desc {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.login-desc-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.login-body {
+  display: inline-block;
+  margin-top: 24rpx;
+  text-align: center;
+  vertical-align: top;
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 88rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: var(--radius-md);
+  font-size: var(--font-base);
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.login-btn-primary {
+  margin-top: 48rpx;
+  background: var(--secondary);
+  color: var(--text-inverse);
+  font-weight: 600;
+  border: none;
+  box-shadow: none;
+}
+
+.login-btn-primary:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.login-btn-secondary {
+  margin-top: 24rpx;
+  background: var(--surface);
+  color: var(--secondary);
+  font-weight: 500;
+  border: 2rpx solid var(--secondary);
+}
+
+.login-btn-secondary:active {
+  background: rgba(74, 144, 217, 0.04);
+  transform: scale(0.98);
+}

@@ -1,0 +1,32 @@
+<view class="page page-no-pad unit-vocab-page">
+  <!-- 自定义导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-back" bindtap="goBack">
+        <view class="back-icon"></view>
+      </view>
+      <view class="nav-title">单元词汇表</view>
+      <view class="nav-spacer"></view>
+    </view>
+  </view>
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navHeight}}px;"></view>
+
+  <!-- 单元网格列表 -->
+  <view class="unit-grid">
+    <view wx:for="{{units}}" wx:key="unitName" class="unit-card" data-unit="{{item}}" bindtap="onUnitTap">
+      <view class="unit-header">
+        <text class="unit-name">{{item.unitName}}</text>
+        <view wx:if="{{item.completed}}" class="unit-badge">已完成</view>
+      </view>
+      <view class="unit-stats">
+        <text>单词 {{item.wordCount}} 个</text>
+        <text>已学 {{item.learnedWords}} 词</text>
+      </view>
+      <view class="unit-progress-bar">
+        <view class="unit-progress-fill" style="width: {{item.wordCount > 0 ? (item.learnedWords / item.wordCount * 100) : 0}}%;"></view>
+      </view>
+    </view>
+    <view wx:if="{{loading}}" class="unit-loading">加载中...</view>
+    <view wx:elif="{{!units.length}}" class="unit-empty">暂无单元数据</view>
+  </view>
+</view>

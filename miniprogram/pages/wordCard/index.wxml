@@ -1,0 +1,36 @@
+<view class="page wordcard-page">
+  <!-- 自定义顶部导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-back" bindtap="goBack">
+        <view class="back-icon"></view>
+      </view>
+      <view class="nav-progress">{{unitName}} · {{currentIndex + 1}}/{{words.length}}</view>
+      <view class="nav-spacer"></view>
+    </view>
+  </view>
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navHeight}}px;"></view>
+
+  <!-- 单词卡片内容 -->
+  <scroll-view class="card-scroll-wrapper" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="card-content">
+      <word-card-item wordItem="{{words[currentIndex]}}" />
+      <view class="word-counter">第 {{currentIndex + 1}} 个 / 共 {{words.length}} 个单词</view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部控制栏 -->
+  <view class="card-controls">
+    <view class="fav-btn {{isFavorite ? 'filled' : ''}}" bindtap="toggleFavorite">
+      <view class="fav-star"></view>
+    </view>
+    <view class="btn prev-btn {{currentIndex <= 0 ? 'btn-disabled' : ''}}" bindtap="prevWord">
+      <view class="arrow arrow-left"></view>
+      <text>上一个</text>
+    </view>
+    <view class="btn next-btn {{currentIndex >= words.length - 1 ? 'btn-disabled' : ''}}" bindtap="nextWord">
+      <text>下一个</text>
+      <view class="arrow arrow-right"></view>
+    </view>
+  </view>
+</view>

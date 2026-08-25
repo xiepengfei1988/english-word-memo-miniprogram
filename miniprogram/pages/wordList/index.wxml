@@ -1,0 +1,28 @@
+<view class="page wordlist-page">
+  <!-- 开始学习 -->
+  <view class="wordlist-header">
+    <button class="btn btn-primary start-btn" bindtap="goStudy">开始学习</button>
+  </view>
+
+  <!-- 单词列表 -->
+  <view class="word-list">
+    <view
+      class="word-item {{item.learned ? 'learned' : ''}}"
+      wx:for="{{words}}"
+      wx:key="id"
+      data-index="{{index}}"
+      bindtap="goWordCard"
+    >
+      <view class="word-info">
+        <view class="word-name">{{item.word}}</view>
+        <view class="word-meaning">{{item.meaning}}</view>
+      </view>
+      <view class="word-status">
+        <view wx:if="{{item.learned}}" class="status-check">✓</view>
+        <view wx:else class="status-play {{playingId === item.id ? 'playing' : ''}}" catchtap="playWordAudio" data-id="{{item.id}}" data-audio="{{item.audioUrl}}">
+          <view class="play-icon"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+<view class="login-page">
+  <view class="login-card">
+    <image class="login-logo" src="/images/logo.jpg" mode="aspectFill" />
+    <view class="login-title">欢迎使用</view>
+    <view class="login-body">
+      <view class="login-desc">
+        <view class="login-desc-line">登录可解锁全学段单词学习，云端同步你</view>
+        <view class="login-desc-line">的学习进度与生词收藏</view>
+      </view>
+      <view class="login-btn login-btn-primary" bindtap="handleWechatLogin">微信一键登录</view>
+      <view class="login-btn login-btn-secondary" bindtap="handleGuestMode">游客浏览（仅看单元）</view>
+    </view>
+  </view>
+
+  <book-picker
+    visible="{{showPicker}}"
+    showClose="{{false}}"
+    bind:confirm="onPickerConfirm"
+    bind:cancel="onPickerCancel"
+  />
+</view>

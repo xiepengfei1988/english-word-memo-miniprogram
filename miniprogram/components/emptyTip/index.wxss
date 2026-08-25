@@ -1,0 +1,25 @@
+.empty-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-base);
+  text-align: center;
+}
+
+.empty-icon {
+  width: 96rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  border-radius: var(--radius-full);
+  background: var(--neutral-100);
+  color: var(--text-tertiary);
+  font-size: var(--font-2xl);
+  margin-bottom: var(--space-md);
+}
+
+.empty-text {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}

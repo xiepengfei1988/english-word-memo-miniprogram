@@ -1,0 +1,12 @@
+{
+  "name": "miniprogram",
+  "version": "1.0.0",
+  "description": "英语单词记忆微信小程序客户端",
+  "private": true,
+  "scripts": {
+    "postinstall": "echo native miniprogram dependencies ready"
+  },
+  "dependencies": {
+    "miniprogram-api-typings": "^5.2.1"
+  }
+}

@@ -1,0 +1,48 @@
+<view class="page page-no-pad quiz-page">
+  <!-- 自定义导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-back" bindtap="goBack">
+        <view class="back-icon"></view>
+      </view>
+      <view class="nav-title">释义考核</view>
+      <view class="nav-spacer"></view>
+    </view>
+  </view>
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navHeight}}px;"></view>
+
+  <!-- 待考核单词区 -->
+  <view class="quiz-word-area">
+    <view class="quiz-word">{{wordData.word}}</view>
+    <view class="quiz-phonetic">{{wordData.phonetic}}</view>
+    <!-- 喇叭按钮 -->
+    <view class="speaker-btn {{playing ? 'playing' : ''}}" bindtap="playAudio">
+      <view class="speaker-icon">
+        <view class="speaker-wave"></view>
+        <view class="speaker-wave"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选项列表 -->
+  <view class="quiz-options">
+    <view
+      wx:for="{{options}}"
+      wx:key="index"
+      class="option-card {{selectedIndex === index ? 'option-selected' : ''}} {{resultState === 'correct' && selectedIndex === index ? 'option-correct' : ''}} {{resultState === 'wrong' && selectedIndex === index ? 'option-wrong' : ''}} {{disabled ? 'option-disabled' : ''}}"
+      data-index="{{index}}"
+      bindtap="onOptionTap"
+    >
+      <view class="option-letter">{{optionLetters[index]}}</view>
+      <view class="option-text">{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="quiz-tip" wx:if="{{resultState === 'wrong'}}">
+    <text class="tip-text-wrong">回答错误，请再想一想</text>
+  </view>
+  <view class="quiz-tip" wx:elif="{{resultState === 'correct'}}">
+    <text class="tip-text-correct">回答正确</text>
+  </view>
+</view>

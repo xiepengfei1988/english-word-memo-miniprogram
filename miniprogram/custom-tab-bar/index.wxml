@@ -1,0 +1,26 @@
+<view wx:if="{{!hidden}}" class="tab-bar">
+  <view class="tab-bar-inner">
+    <view
+      class="tab-item {{selected === 0 ? 'active' : ''}}"
+      data-index="0"
+      bindtap="switchTab"
+    >
+      <view class="tab-icon house-icon">
+        <view class="house-roof"></view>
+        <view class="house-body"></view>
+      </view>
+      <view class="tab-label">首页</view>
+      <view wx:if="{{selected === 0}}" class="tab-dot"></view>
+    </view>
+
+    <view
+      class="tab-item {{selected === 1 ? 'active' : ''}}"
+      data-index="1"
+      bindtap="switchTab"
+    >
+      <view class="tab-icon star-icon">★</view>
+      <view class="tab-label">生词本</view>
+      <view wx:if="{{selected === 1}}" class="tab-dot"></view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "word-card-item": "/components/wordCardItem/index"
+  }
+}

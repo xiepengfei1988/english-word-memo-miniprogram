@@ -1,0 +1,90 @@
+.unit-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-base);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.unit-card:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-sm);
+}
+
+.unit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.unit-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.unit-complete {
+  width: 32rpx;
+  height: 32rpx;
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.unit-desc {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  line-height: 1.5;
+}
+
+.unit-progress {
+  margin-top: auto;
+}
+
+.progress-track {
+  height: 12rpx;
+  background: var(--progress-bg);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 8rpx;
+}
+
+.progress-track.not-started {
+  background: var(--not-started-track);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--progress-fill);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.progress-fill.complete {
+  background: var(--progress-complete);
+}
+
+.progress-fill.not-started {
+  background: var(--not-started-fill);
+}
+
+.progress-text {
+  font-size: 22rpx;
+  color: var(--progress-fill);
+  text-align: right;
+  line-height: 1.25;
+}
+
+.progress-text.complete {
+  color: var(--progress-complete);
+}
+
+.progress-text.not-started {
+  color: var(--text-tertiary);
+}

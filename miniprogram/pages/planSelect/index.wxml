@@ -1,0 +1,114 @@
+<view class="page page-no-pad plan-select-page">
+  <!-- 自定义导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-back" bindtap="goBack">
+        <view class="back-icon"></view>
+      </view>
+      <view class="nav-title">选择需要加入记忆计划的单元/单词</view>
+      <view class="nav-spacer"></view>
+    </view>
+  </view>
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navHeight}}px;"></view>
+
+  <!-- 单元折叠列表 -->
+  <view class="unit-list">
+    <view wx:if="{{loading}}" class="loading-tip">加载中...</view>
+    <block wx:for="{{units}}" wx:key="unitName" wx:for-index="unitIndex" wx:for-item="unit">
+      <!-- 单元一级行 -->
+      <view class="unit-row {{unit.expanded ? 'unit-row-expanded' : ''}}">
+        <!-- 圆形复选框：未选/全选/半选 -->
+        <view
+          class="circle-check check-unit {{unit.checkState === 'all' ? 'checked' : ''}} {{unit.checkState === 'half' ? 'half' : ''}}"
+          data-index="{{unitIndex}}"
+          bindtap="onUnitCheckTap"
+        >
+          <view wx:if="{{unit.checkState === 'all'}}" class="check-tick"></view>
+          <view wx:if="{{unit.checkState === 'half'}}" class="check-line"></view>
+        </view>
+        <view class="unit-info" data-index="{{unitIndex}}" bindtap="onUnitCheckTap">
+          <text class="unit-name">{{unit.unitName}}</text>
+          <text class="unit-count">{{unit.wordCount}}个单词</text>
+        </view>
+        <!-- 尖角箭头：仅切换展开/折叠 -->
+        <view class="unit-arrow {{unit.expanded ? 'arrow-up' : ''}}" data-index="{{unitIndex}}" catchtap="onUnitToggle">▾</view>
+      </view>
+
+      <!-- 单词子列表 -->
+      <view wx:if="{{unit.expanded}}" class="word-panel">
+        <view
+          wx:for="{{unit.words}}"
+          wx:key="id"
+          wx:for-index="wordIndex"
+          wx:for-item="word"
+          class="word-row"
+        >
+          <view
+            class="circle-check check-word {{word.checked ? 'checked' : ''}}"
+            data-unit="{{unitIndex}}"
+            data-word="{{wordIndex}}"
+            bindtap="onWordCheckTap"
+          >
+            <view wx:if="{{word.checked}}" class="check-tick"></view>
+          </view>
+          <view class="word-info" data-unit="{{unitIndex}}" data-word="{{wordIndex}}" bindtap="onWordCheckTap">
+            <view class="word-text">{{word.word}} {{word.phonetic}}</view>
+            <view class="word-meaning">{{word.meaning}}</view>
+          </view>
+          <view
+            class="speaker-btn {{playingWordId === word.id ? 'playing' : ''}}"
+            data-unit="{{unitIndex}}"
+            data-word="{{wordIndex}}"
+            catchtap="onPlayAudio"
+          >
+            <view class="speaker-icon"></view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{!loading && !units.length}}" class="loading-tip">当前教材暂无单词数据</view>
+  </view>
+
+  <!-- 底部固定：统计栏 + 双按钮 -->
+  <view class="bottom-bar">
+    <view class="stats-bar">已选择 {{selectedUnitCount}}个单元，共{{selectedCount}}个单词</view>
+    <view class="bottom-actions">
+      <view class="select-all-btn" bindtap="onSelectAll">
+        <view class="circle-check check-unit {{selectAllChecked ? 'checked' : ''}}">
+          <view wx:if="{{selectAllChecked}}" class="check-tick"></view>
+        </view>
+        <text>全选</text>
+      </view>
+      <view class="next-btn {{nextDisabled ? 'btn-disabled' : ''}}" bindtap="onNextStep">下一步：设置每日学习量</view>
+    </view>
+  </view>
+
+  <!-- 弹窗 D：修改计划配置 -->
+  <view class="modal-mask" wx:if="{{showConfigModal}}" bindtap="onConfigClose">
+    <view class="config-modal" catchtap="stopTap">
+      <view class="modal-close" bindtap="onConfigClose">×</view>
+      <view class="config-title">修改计划</view>
+      <view class="config-header">
+        <text class="config-header-text">每日学习量</text>
+        <text class="config-header-text">预估完整学习周期</text>
+      </view>
+      <view
+        wx:for="{{dailyOptions}}"
+        wx:key="value"
+        class="option-row {{dailyCount === item.value ? 'option-active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="onOptionTap"
+      >
+        <text class="option-label">{{item.value}}个/天</text>
+        <view class="option-right">
+          <text class="option-days">{{item.days}}天</text>
+          <view wx:if="{{dailyCount === item.value}}" class="option-tick"></view>
+        </view>
+      </view>
+      <view class="config-tip">提示：预估周期为理想不间断学习状态，发生中断学习、答错会拉长实际周期。</view>
+      <view class="config-footer">
+        <view class="confirm-btn {{nextDisabled || submitting ? 'btn-disabled' : ''}}" bindtap="onConfigConfirm">确认修改</view>
+      </view>
+    </view>
+  </view>
+</view>

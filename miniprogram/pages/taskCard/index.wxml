@@ -1,0 +1,52 @@
+<view class="page page-no-pad taskcard-page">
+  <!-- 自定义导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-back" bindtap="goBack">
+        <view class="back-icon"></view>
+      </view>
+      <view class="nav-progress">{{mode === 'review' ? '复习' : '学习'}} · {{currentIndex + 1}}/{{taskWords.length}}</view>
+      <view class="nav-spacer"></view>
+    </view>
+  </view>
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navHeight}}px;"></view>
+
+  <!-- 单词卡片 -->
+  <scroll-view class="card-scroll-wrapper" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="card-content">
+      <word-card-item wordItem="{{currentWord}}" />
+      <view class="word-counter">{{currentIndex + 1}} / {{taskWords.length}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部固定按钮：收藏 + 下一步（进入考核） -->
+  <view class="card-controls">
+    <view class="fav-btn {{favorited ? 'favorited' : ''}}" bindtap="toggleFavorite">
+      <view class="fav-icon"></view>
+    </view>
+    <view class="next-btn" bindtap="goQuiz">
+      <text>下一步</text>
+      <view class="arrow arrow-right"></view>
+    </view>
+  </view>
+
+  <!-- 学习完成结算弹窗 -->
+  <view class="modal-mask" wx:if="{{showComplete}}">
+    <view class="modal-dialog">
+      <view class="modal-icon">🎉</view>
+      <view class="modal-title">学习完成</view>
+      <view class="modal-stats">
+        <view class="modal-stat-item">
+          <text class="modal-stat-num">{{newDone}}</text>
+          <text class="modal-stat-label">新词</text>
+        </view>
+        <view class="modal-stat-divider"></view>
+        <view class="modal-stat-item">
+          <text class="modal-stat-num">{{reviewDone}}</text>
+          <text class="modal-stat-label">复习</text>
+        </view>
+      </view>
+      <button class="modal-btn" bindtap="finishLearning">返回首页</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+<view class="launch-page">
+  <image class="launch-logo" src="/images/logo.jpg" mode="aspectFill" />
+  <view class="launch-title">多版本英语看图记单词</view>
+  <view class="launch-subtitle">全学段同步单词卡片</view>
+  <view class="launch-version">v1.0</view>
+</view>

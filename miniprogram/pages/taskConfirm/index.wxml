@@ -1,0 +1,77 @@
+<view class="page page-no-pad task-confirm-page">
+  <!-- 自定义导航栏 -->
+  <view class="custom-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-inner">
+      <view class="nav-back" bindtap="goBack">
+        <view class="back-icon"></view>
+      </view>
+      <view class="nav-title">今日学习任务 · 共{{stats.newTotal + stats.reviewTotal}}个单词</view>
+      <view class="nav-spacer"></view>
+    </view>
+  </view>
+  <view class="nav-placeholder" style="height: {{statusBarHeight + navHeight}}px;"></view>
+
+  <!-- 任务量汇总横幅 -->
+  <view class="summary-banner">
+    <view class="summary-item">
+      <view class="summary-num num-new">{{stats.newTotal}}</view>
+      <view class="summary-label">新词</view>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <view class="summary-num num-review">{{stats.reviewTotal}}</view>
+      <view class="summary-label">复习</view>
+    </view>
+  </view>
+
+  <!-- 今日新词分组 -->
+  <view wx:if="{{newWords.length}}" class="task-group">
+    <view class="group-header">
+      <view class="group-dot dot-new"></view>
+      <text class="group-title">今日新词</text>
+    </view>
+    <view wx:for="{{newWords}}" wx:key="id" class="word-card">
+      <view class="word-index index-new">{{index + 1}}</view>
+      <view class="word-info">
+        <view class="word-text">{{item.word}}</view>
+        <view class="word-meaning">{{item.meaning}}</view>
+      </view>
+      <view class="speaker-btn {{playingId === item.id ? 'playing' : ''}}" data-id="{{item.id}}" data-url="{{item.audioUrl}}" catchtap="onPlayAudio">
+        <view class="speaker-icon">
+          <view class="speaker-wave"></view>
+          <view class="speaker-wave"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日复习分组 -->
+  <view wx:if="{{reviewWords.length}}" class="task-group">
+    <view class="group-header">
+      <view class="group-dot dot-review"></view>
+      <text class="group-title">今日复习单词</text>
+    </view>
+    <view wx:for="{{reviewWords}}" wx:key="id" class="word-card">
+      <view class="word-index index-review">{{index + 1}}</view>
+      <view class="word-info">
+        <view class="word-text">{{item.word}}</view>
+        <view class="word-meaning">{{item.meaning}}</view>
+      </view>
+      <view class="speaker-btn {{playingId === item.id ? 'playing' : ''}}" data-id="{{item.id}}" data-url="{{item.audioUrl}}" catchtap="onPlayAudio">
+        <view class="speaker-icon">
+          <view class="speaker-wave"></view>
+          <view class="speaker-wave"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!newWords.length && !reviewWords.length}}" class="empty-tip">今日暂无学习任务</view>
+
+  <!-- 底部固定按钮 -->
+  <view class="bottom-bar-wrapper" wx:if="{{newWords.length || reviewWords.length}}">
+    <view class="bottom-bar-inner">
+      <view class="start-btn {{startDisabled ? 'btn-disabled' : ''}}" bindtap="onStart">{{resume ? '继续上次学习' : (restart ? '重新开始学习' : '确认开始学习')}}</view>
+    </view>
+  </view>
+</view>

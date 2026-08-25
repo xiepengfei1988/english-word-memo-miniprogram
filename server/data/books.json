@@ -1,0 +1,288 @@
+[
+  {
+    "id": 1,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 1,
+    "term": "上册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 2,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 1,
+    "term": "下册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 3,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 2,
+    "term": "上册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 4,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 2,
+    "term": "下册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 6,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 3,
+    "term": "下册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 5,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 3,
+    "term": "上册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5"
+    ],
+    "cover": "/static/1787195594106-ææå°é¢.png"
+  },
+  {
+    "id": 8,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 4,
+    "term": "下册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 7,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 4,
+    "term": "上册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 10,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 5,
+    "term": "下册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 9,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 5,
+    "term": "上册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 11,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 6,
+    "term": "上册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 12,
+    "version": "人教PEP",
+    "stage": "小学",
+    "grade": 6,
+    "term": "下册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 13,
+    "version": "人教PEP",
+    "stage": "初中",
+    "grade": 7,
+    "term": "上册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 14,
+    "version": "人教PEP",
+    "stage": "初中",
+    "grade": 7,
+    "term": "下册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 15,
+    "version": "人教PEP",
+    "stage": "初中",
+    "grade": 8,
+    "term": "上册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 16,
+    "version": "人教PEP",
+    "stage": "初中",
+    "grade": 8,
+    "term": "下册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 1785162066897,
+    "version": "人教PEP",
+    "stage": "初中",
+    "grade": 9,
+    "term": "上册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6",
+      "Unit7",
+      "Unit8",
+      "Unit9"
+    ]
+  },
+  {
+    "id": 18,
+    "version": "人教PEP",
+    "stage": "初中",
+    "grade": 9,
+    "term": "下册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4",
+      "Unit5",
+      "Unit6"
+    ]
+  },
+  {
+    "id": 1785162127354,
+    "version": "外研版",
+    "stage": "小学",
+    "grade": 3,
+    "term": "上册",
+    "units": [
+      "Unit1",
+      "Unit2",
+      "Unit3",
+      "Unit4"
+    ]
+  }
+]

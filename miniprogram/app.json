@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/launch/index",
+    "pages/login/index",
+    "pages/index/index",
+    "pages/wordList/index",
+    "pages/wordCard/index",
+    "pages/wordBook/index",
+    "pages/planSelect/index",
+    "pages/taskConfirm/index",
+    "pages/taskCard/index",
+    "pages/quiz/index",
+    "pages/unitVocab/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "英语单词记忆",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F0F6FB",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#A8B2C1",
+    "selectedColor": "#4A90D9",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/wordBook/index",
+        "text": "生词本"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

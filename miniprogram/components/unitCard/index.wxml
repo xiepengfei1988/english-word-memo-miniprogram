@@ -1,0 +1,15 @@
+<view class="unit-card" bindtap="handleTap">
+  <view class="unit-header">
+    <view class="unit-name">{{unit.unitName}}</view>
+    <view wx:if="{{!guestMode && unit.completed}}" class="unit-complete">✓</view>
+  </view>
+  <view class="unit-desc">{{guestMode ? '示范单元' : ('本单元共' + unit.wordCount + '个单词')}}</view>
+  <view wx:if="{{!guestMode && unit.wordCount > 0}}" class="unit-progress">
+    <view class="progress-track {{(unit.learnedWords || 0) === 0 && !unit.completed ? 'not-started' : ''}}">
+      <view class="progress-fill {{unit.completed ? 'complete' : ''}} {{(unit.learnedWords || 0) === 0 && !unit.completed ? 'not-started' : ''}}" style="width: {{(unit.learnedWords || 0) / unit.wordCount * 100}}%;"></view>
+    </view>
+    <view class="progress-text {{unit.completed ? 'complete' : ''}} {{(unit.learnedWords || 0) === 0 && !unit.completed ? 'not-started' : ''}}">
+      {{unit.completed ? '已完成 ' + unit.wordCount + '/' + unit.wordCount : ((unit.learnedWords || 0) === 0 ? '未开始' : '已学 ' + unit.learnedWords + '/' + unit.wordCount)}}
+    </view>
+  </view>
+</view>
